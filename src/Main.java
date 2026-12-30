@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Main {
     static final int WARMUP = 5000;
     static final int N = 5000;
@@ -13,8 +15,14 @@ public class Main {
              extTime[i] = measureExt();
              runTimes[i] = measureRun();
          }
+         long avg_ext = avg(extTime);
+         long avg_run = avg(runTimes);
 
-    }
+         long med_ext = median(extTime);
+         long med_run = median(runTimes);
+
+
+     }
     static long measureExt(){
          ExtThread extThread = new ExtThread();
          extThread.start();
@@ -36,4 +44,21 @@ public class Main {
         }
         return task.getTime();
     }
+    static long median(long[] numArray){
+         Arrays.sort(numArray);
+        if (numArray.length % 2 == 0)
+            return (numArray[numArray.length/2] + numArray[numArray.length/2 - 1])/2;
+        else
+            return  numArray[numArray.length/2];
+    }
+
+    static long avg(long[] tab){
+         long sum = 0;
+        for (long element : tab) {
+            sum += element;
+        }
+        return sum / tab.length;
+    }
+
+
 }
